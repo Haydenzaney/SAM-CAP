@@ -1,14 +1,58 @@
 # SAM-CAP
 
-SAM-CAP is a standalone implementation for training, streaming inference, and
-evaluation of RGB-D video salient object detection models. It combines a
-dual-stream Hiera encoder with cross-modal interaction adapters (CMH),
-multi-scale feature fusion (MF), pattern-conditioned queries (PQP), and SAM2
-native temporal memory. The release includes the complete model and data paths
-plus the SAM2.1 Hiera Large runtime closure. Automatic mask generation, legacy
-QTM/SAM-DAQ modes, and unrelated experimental code are intentionally excluded.
+> **SAM-CAP: Segment Anything Model with Cross-Modal Adapter and Pattern Query Prompter for RGB-D Video Salient Object Detection**
+>
+> by *Zhi Liu, Liuxin Bao, Xiaofei Zhou, Qiang Huang, et al.*
+>
+> Accepted at **AAAI 2027 Main Technical Track**
 
-## Installation
+📑 **Paper:** Coming soon | 🌐 [Project Page](https://github.com/Haydenzaney/SAM-CAP) | 💻 [Code](https://github.com/Haydenzaney/SAM-CAP)
+
+## 🔥 News
+
+- **[Dec. 2026]** SAM-CAP was accepted by the AAAI 2027 Main Technical Track.
+- **[Dec. 2026]** Training, streaming inference, and evaluation code was released.
+- Camera-ready paper links and public checkpoint downloads will be added soon.
+
+## 🧠 Overview
+
+SAM-CAP adapts SAM2 to fully automatic RGB-D video salient object detection. It
+introduces depth-aware cross-modal adaptation and content-conditioned sparse
+prompting while retaining SAM2's native memory attention, memory bank, and
+streaming temporal propagation.
+
+<p align="center">
+  <img src="assets/samcap_framework.png" alt="Overall architecture of SAM-CAP" width="90%">
+</p>
+
+**Key Highlights:**
+
+- 💡 **Cross-Modal Hiera Adaptation:** shared frozen Hiera transformations with
+  block-wise RGB-D residual interaction through the cross-modal adapter (CMA).
+- 🧩 **Modality-Guided Fusion:** auxiliary stage-end recalibration complements
+  the cross-modal Hiera blocks without replacing the pretrained encoder.
+- 🎯 **Pattern Query Prompter:** memory-augmented frame features dynamically
+  compose pattern prototypes and refine them into automatic sparse prompts.
+- 🎞️ **Native Temporal Memory:** SAM2 memory attention, memory encoding, memory
+  bank, and streaming propagation are retained for video prediction.
+
+## 📦 Model Zoo and Results
+
+Public download links will be added soon. After release, place the checkpoints
+under `checkpoints/` using the filenames below.
+
+| Dataset | Checkpoint | E-measure ↑ | S-measure ↑ | F-measure ↑ | MAE ↓ |
+|---|---|---:|---:|---:|---:|
+| DViSal | `samcap_dvisal.pt` | **0.947** | **0.891** | **0.885** | **0.028** |
+| RDVS | `samcap_rdvs.pt` | **0.953** | **0.912** | **0.884** | **0.023** |
+| ViDSOD-100 | `samcap_vidsod100.pt` | **0.954** | **0.930** | **0.904** | 0.016 |
+
+See [checkpoints/README.md](checkpoints/README.md) for loading instructions and
+checkpoint checksums.
+
+## ⚡ Getting Started
+
+### Installation
 
 Use Python 3.9 or newer. Install a PyTorch/torchvision pair compatible with your
 CUDA driver by following <https://pytorch.org/get-started/locally/>, then install
@@ -36,6 +80,12 @@ override this location with `SAM2_CKPT` when using the launcher. The correspondi
 included configuration is `models/sam2/configs/sam2.1/sam2.1_hiera_l.yaml`.
 
 ## Training dataset layouts
+
+Download the benchmarks from their official sources:
+
+- [RDVS](https://github.com/kerenfu/RDVS)
+- [ViDSOD-100](https://github.com/jhl-Det/RGBD_Video_SOD)
+- [DViSal](https://github.com/DVSOD/DVSOD-DViSal)
 
 Set `DATA_PREFIX` to the directory containing the dataset directories below.
 Each video must have aligned frames with the same basename. RGB frames may be
@@ -242,6 +292,28 @@ names (without a DDP `module.` prefix). Frozen SAM2 parameters, optimizer state,
 and scheduler state are not included; they are training/fine-tuning weights, not
 complete resume snapshots. Checkpoint files, experiment outputs, prediction PNGs,
 and metric outputs are excluded by `.gitignore`.
+
+## Acknowledgement
+
+This work builds upon [SAM2](https://github.com/facebookresearch/sam2) and
+[SAM-DAQ](https://github.com/LinJ0866/SAM-DAQ). We thank the authors for making
+their code available to the community.
+
+## Citation
+
+If you find this work useful, please consider citing:
+
+```bibtex
+@inproceedings{liu2027samcap,
+  title={SAM-CAP: Segment Anything Model with Cross-Modal Adapter and Pattern Query Prompter for RGB-D Video Salient Object Detection},
+  author={Liu, Zhi and Bao, Liuxin and Zhou, Xiaofei and Huang, Qiang and others},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027}
+}
+```
+
+The citation will be updated when the camera-ready publication details become
+available.
 
 ## License and attribution
 
