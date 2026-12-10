@@ -2,7 +2,7 @@
 
 > **SAM-CAP: Segment Anything Model with Cross-Modal Adapter and Pattern Query Prompter for RGB-D Video Salient Object Detection**
 >
-> by *Zhi Liu, Liuxin Bao, Xiaofei Zhou, Qiang Huang, et al.*
+> by *Xiaofei Zhou, Zhongyang Hu, Liuxin Bao, Jiyang Yao, Qiang Huang, Zhi Liu*
 >
 > Accepted at **AAAI 2027 Main Technical Track**
 
@@ -22,7 +22,7 @@ prompting while retaining SAM2's native memory attention, memory bank, and
 streaming temporal propagation.
 
 <p align="center">
-  <img src="assets/samcap_framework.png" alt="Overall architecture of SAM-CAP" width="90%">
+  <img src="assets/samcap_framework.jpg" alt="Overall architecture of SAM-CAP" width="90%">
 </p>
 
 **Key Highlights:**
@@ -304,9 +304,9 @@ their code available to the community.
 If you find this work useful, please consider citing:
 
 ```bibtex
-@inproceedings{liu2027samcap,
+@inproceedings{Zhou2027samcap,
   title={SAM-CAP: Segment Anything Model with Cross-Modal Adapter and Pattern Query Prompter for RGB-D Video Salient Object Detection},
-  author={Liu, Zhi and Bao, Liuxin and Zhou, Xiaofei and Huang, Qiang and others},
+  author={Zhou, Xiaofei and Hu, Zhongyang and Bao, Liuxin and Yao, Jiyang and Huang, Qiang and Liu, Zhi},
   booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
   year={2027}
 }
