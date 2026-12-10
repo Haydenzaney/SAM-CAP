@@ -1,0 +1,20 @@
+SAM-CAP
+Copyright (c) 2026 Haydenzaney
+
+SAM-CAP is a standalone training and evaluation release derived from SAM-DAQ.
+Its train.py, inference.py, evaluate.py, models/samcap.py, and data/training
+utilities reorganize the canonical supervised training, streaming inference,
+and metric-testing implementations. The release renames the entry points and
+removes legacy QTM and SAM-DAQ encoder modes and their dependencies. The
+original SAM-DAQ copyright and MIT permission notice are preserved in
+licenses/SAM-DAQ-MIT.txt and licenses/NOTICE.
+
+This distribution includes SAM2 source files copyright (c) Meta Platforms,
+Inc. and affiliates, licensed under Apache License 2.0. Those files retain
+their original Meta license headers. The upstream license is preserved in
+licenses/SAM2-APACHE-2.0.txt. SAM-CAP modifications are outside the copied
+SAM2 runtime closure; no changes to the copied Meta source files are claimed.
+
+Upstream projects:
+- SAM-DAQ: original work by DengXL and LinJ0866 (MIT).
+- SAM2: https://github.com/facebookresearch/sam2 (Apache License 2.0).

@@ -1,0 +1,13 @@
+# Install PyTorch and torchvision builds appropriate for your CUDA platform first:
+# https://pytorch.org/get-started/locally/
+# torch
+# torchvision
+numpy
+Pillow
+tqdm
+tensorboardX
+hydra-core
+omegaconf
+iopath
+opencv-python
+py_sod_metrics

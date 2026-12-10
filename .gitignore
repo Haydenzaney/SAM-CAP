@@ -1,0 +1,17 @@
+# Model weights and training outputs
+*.pt
+*.pth
+*.ckpt
+exps/
+logs/
+outputs/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Tool/runtime state
+.hydra/
+.wandb/
+.DS_Store

@@ -1,0 +1,23 @@
+Original SAM-DAQ notice
+=======================
+
+The SAM-CAP training, streaming inference, and metric evaluation entry points,
+model, data utilities, loss, and logging utilities are derived from SAM-DAQ
+source files distributed under the MIT License. The original copyright notices
+are:
+
+Copyright (c) 2024 DengXL
+Copyright (c) 2025 LinJ0866
+
+The complete original MIT license and permission notice, which applies to
+those substantial portions, is reproduced in SAM-DAQ-MIT.txt in this
+directory. The old per-file SAM-DAQ headers were removed from the new main
+training files because the required original notices are preserved here and
+in that license file.
+
+SAM2 notice
+===========
+
+The files under models/sam2 are copied from Meta's SAM2 project and retain
+their original Meta copyright and license headers. They are licensed under
+Apache License 2.0; see SAM2-APACHE-2.0.txt in this directory.
