@@ -78,7 +78,7 @@ class RGBDTrnVideoDataset(RGBDDataset):
         self.joint_transform = TransformRGBD_train(img_size=img_size)
         self.current_epoch = 0
 
-        # 路径配置逻辑 (保持您的原始逻辑)
+        # Dataset-specific training layouts
         if task == 'RDVS':
             self.data_root = os.path.join(data_prefix, 'RDVS/train')
             self.im_dir, self.d_dir, self.gt_dir = 'rgb', 'Depth', 'ground-truth'
@@ -92,38 +92,38 @@ class RGBDTrnVideoDataset(RGBDDataset):
         elif task == 'DViSal':
             self.data_root = os.path.join(data_prefix, 'DViSal_dataset', 'data')
             self.im_dir, self.d_dir, self.gt_dir = 'RGB', 'Depth', 'GT'
-            vid_list = self.load_dvisal_split('train')   # 关键修改
+            vid_list = self.load_dvisal_split('train')
         else:
             raise ValueError('Dataset task not supported.')
         
-        # 后续加载视频帧的代码与原代码完全一致
+        # Index aligned RGB, depth, and ground-truth frames
         for vid in vid_list:
             im_dir_path = os.path.join(self.data_root, vid, self.im_dir)
             gt_dir_path = os.path.join(self.data_root, vid, self.gt_dir)
             d_dir_path  = os.path.join(self.data_root, vid, self.d_dir)
 
-            # 目录存在性检查
+            # Skip incomplete video directories
             if not all(os.path.exists(p) for p in [im_dir_path, gt_dir_path, d_dir_path]):
                 print(f'[Warning] Video {vid} missing some dir, skipped.')
                 continue
 
             try:
-                # 1. 读取 GT 文件（假设都是 .png，如 tracklam）
+                # Ground-truth PNG names define the aligned frame sequence
                 gt_files = [f for f in os.listdir(gt_dir_path) 
                             if f.endswith('.png') and not f.startswith('.')]
                 gt_basenames = sorted(os.path.splitext(f)[0] for f in gt_files)
 
-                # 2. 获取 RGB / Depth 文件集合
+                # Index available RGB and depth files
                 rgb_set = set(os.listdir(im_dir_path))
                 d_set   = set(os.listdir(d_dir_path))
             except PermissionError:
                 print(f'[Error] Permission denied in {vid}, skipped.')
                 continue
 
-            # 3. 对齐：每个 GT 基础名，找到 RGB 和 Depth 中同名的文件
+            # Match RGB and depth files to each ground-truth basename
             aligned_rgb = []
             for base in gt_basenames:
-                # 查找 RGB（.jpg 或 .png）
+                # RGB frames may be JPG or PNG
                 rgb_name = None
                 for ext in ['.jpg', '.png']:
                     cand = base + ext
@@ -134,7 +134,7 @@ class RGBDTrnVideoDataset(RGBDDataset):
                     print(f'[Warn] {vid}: no RGB for GT {base}')
                     continue
 
-                # 查找 Depth（.png 或 .jpg）
+                # Depth frames may be PNG or JPG
                 d_name = None
                 for ext in ['.png', '.jpg']:
                     cand = base + ext
@@ -145,7 +145,7 @@ class RGBDTrnVideoDataset(RGBDDataset):
                     print(f'[Warn] {vid}: no Depth for GT {base}')
                     continue
 
-                aligned_rgb.append(rgb_name)    # 存 RGB 文件名
+                aligned_rgb.append(rgb_name)
 
             if len(aligned_rgb) >= 1:
                 self.videoframes[vid] = aligned_rgb
@@ -159,10 +159,7 @@ class RGBDTrnVideoDataset(RGBDDataset):
         self.current_epoch = epoch
 
     def load_dvisal_split(self, split):
-        """
-        DViSal 数据集划分文件位于 DViSal_dataset/ 根目录，
-        例如 train.txt, val.txt，每行一个视频目录名。
-        """
+        """Read a sorted DViSal split from the dataset root."""
         split_file = os.path.join(self.data_prefix, 'DViSal_dataset', f'{split}.txt')
         if not os.path.exists(split_file):
             raise FileNotFoundError(f'DViSal split file not found: {split_file}')
@@ -170,25 +167,25 @@ class RGBDTrnVideoDataset(RGBDDataset):
         with open(split_file, 'r') as f:
             vid_list = [line.strip() for line in f if line.strip()]
 
-        return sorted(vid_list)   # 🔥 关键：排序
+        return sorted(vid_list)
     def __getitem__(self, idx):
         labels, images, depths = [], [], []
         video = self.videolists[idx]
         filenames = self.videoframes[video]
         num_actual = len(filenames)
         
-        # 帧采样策略
+        # Sample a contiguous clip, cycling short videos when necessary
         if self.frame_num != -1:
             if num_actual >= self.frame_num:
                 if self.task == 'DViSal':
-                    # DViSal: GT 已稀疏，连续窗口采样
+                    # DViSal has sparse annotations; sample a contiguous window per epoch
                     rng = np.random.RandomState(self.current_epoch)
                     max_start = num_actual - self.frame_num
                     start = rng.randint(0, max_start + 1)
                     frame_idxs = np.arange(start, start + self.frame_num)
                 else:
-                    # RDVS / VidSOD: 固定 stride=1 连续帧
-                    # 用 int 拼接保证跨进程稳定 (避免 Python hash 随机化)
+                    # RDVS/VidSOD use stride-one clips with epoch-varying starts
+                    # Combine the video hash and epoch for cross-worker consistency
                     seed = (abs(hash(video)) % (2**30)) ^ self.current_epoch
                     rng = np.random.RandomState(seed)
                     max_start = num_actual - self.frame_num
@@ -199,7 +196,7 @@ class RGBDTrnVideoDataset(RGBDDataset):
         else:
             frame_idxs = np.arange(num_actual)
 
-        # 加载数据
+        # Load the sampled frames
         vid_path = os.path.join(self.data_root, video)
         for f_idx in frame_idxs:
             rgb_name = filenames[f_idx]              # e.g. '00000026.jpg'

@@ -43,9 +43,9 @@ under `checkpoints/` using the filenames below.
 
 | Dataset | Checkpoint | E-measure ↑ | S-measure ↑ | F-measure ↑ | MAE ↓ |
 |---|---|---:|---:|---:|---:|
-| DViSal | `samcap_dvisal.pt` | **0.947** | **0.891** | **0.885** | **0.028** |
-| RDVS | `samcap_rdvs.pt` | **0.953** | **0.912** | **0.884** | **0.023** |
-| ViDSOD-100 | `samcap_vidsod100.pt` | **0.954** | **0.930** | **0.904** | 0.016 |
+| DViSal | `samcap_dvisal_pruned.pt` | **0.947** | **0.891** | **0.885** | **0.028** |
+| RDVS | `samcap_rdvs_pruned.pt` | **0.953** | **0.912** | **0.884** | **0.023** |
+| ViDSOD-100 | `samcap_vidsod100_pruned.pt` | **0.954** | **0.930** | **0.904** | 0.016 |
 
 See [checkpoints/README.md](checkpoints/README.md) for loading instructions and
 checkpoint checksums.
@@ -177,7 +177,7 @@ ${DATA_PREFIX}/DViSal_dataset/
 Run commands from the `SAM-CAP` directory. The generic RDVS launcher reproduces
 the main full configuration: 512 x 512 inputs, 16-frame clips, batch size 1,
 120 epochs, 64 patterns, 8 video queries, LoRA rank 8, dilation rates 1/2/3,
-`pattern` prompting, native memory enabled, and `none` auxiliary supervision.
+`pattern` prompting, and native memory enabled.
 
 ```bash
 DATA_PREFIX=/path/to/datasets \
@@ -211,7 +211,7 @@ python train.py \
     --frame_length 16 --epoch 120 --batch_size 1 \
     --num_patterns 64 --num_video_queries 8 --lora_rank 8 \
     --dilation_rates 1 2 3 --encoder_mode full --prompt_mode pattern \
-    --enable_memory --supervision none --logpath exps/RDVS/full
+    --enable_memory --logpath exps/RDVS/full
 ```
 
 Available internal ablations are `full`, `no_loragpm`, `gpm_only`, and
@@ -230,7 +230,7 @@ checkpoint tensor must match a model key and shape.
 python inference.py \
     --data_prefix /path/to/datasets --task RDVS \
     --sam2_ckpt ./sam2.1_hiera_large.pt \
-    --load_path /path/to/trained_checkpoint.pt \
+    --load_path checkpoints/samcap_rdvs_pruned.pt \
     --output_root outputs/RDVS \
     --num_patterns 64 --num_video_queries 8 --lora_rank 8 \
     --dilation_rates 1 2 3 --encoder_mode full --prompt_mode pattern \
@@ -266,7 +266,7 @@ The generic RDVS test launcher runs inference followed by evaluation:
 
 ```bash
 DATA_PREFIX=/path/to/datasets \
-CHECKPOINT=/path/to/trained_checkpoint.pt \
+CHECKPOINT=checkpoints/samcap_rdvs_pruned.pt \
 SAM2_CKPT=./sam2.1_hiera_large.pt \
 OUTPUT_ROOT=outputs/RDVS \
 GT_ROOT=/path/to/datasets/RDVS/test \

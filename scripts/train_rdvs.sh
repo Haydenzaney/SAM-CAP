@@ -27,6 +27,5 @@ mkdir -p "${LOGPATH}"
     --encoder_mode full \
     --prompt_mode pattern \
     --enable_memory \
-    --supervision none \
     --logpath "${LOGPATH}" \
     "$@"

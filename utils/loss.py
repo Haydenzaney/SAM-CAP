@@ -4,13 +4,7 @@ import torch.nn.functional as F
 
 class Mask_DC_and_BCE_lossV2(nn.Module):
     def __init__(self, dice_weight=0.8,logits = True):
-        """
-        DO NOT APPLY NONLINEARITY IN YOUR NETWORK!
-        THIS LOSS IS INTENDED TO BE USED FOR BRATS REGIONS ONLY
-        :param soft_dice_kwargs:
-        :param bce_kwargs:
-        :param aggregate:
-        """
+        """Configure combined BCE and soft-Dice loss for mask prediction."""
         super(Mask_DC_and_BCE_lossV2, self).__init__()
         self.logits = logits
         if logits:
@@ -24,20 +18,18 @@ class Mask_DC_and_BCE_lossV2(nn.Module):
         # net_output: Logits [B, 1, H, W]
         # target: [B, 1, H, W]
         
-        # 1. 确保尺寸匹配
+        # Align target dimensions without interpolating mask values
         if net_output.shape[-2:] != target.shape[-2:]:
-            target = F.interpolate(target, net_output.shape[-2:], mode='nearest') # Mask 用 nearest
+            target = F.interpolate(target, net_output.shape[-2:], mode='nearest')
             
-        # 2. CE Loss (接受 Logits)
+        # BCE accepts logits when configured
         loss_ce = self.ce(net_output, target)
         
-        # 3. Dice Loss (接受 Probabilities)
-        # 必须在这里手动 Sigmoid，因为 DiceLoss 需要 0-1 的值
+        # Dice loss uses probabilities, applying sigmoid to logits when needed
         loss_dice = self.dc(net_output, target, sigmoid=self.logits)
         
-        # 4. 组合
+        # Weighted BCE/Dice combination
         loss = (1 - self.dice_weight) * loss_ce + self.dice_weight * loss_dice
-        # loss = loss_ce
         return loss
 
 class MaskDiceLoss(nn.Module):
@@ -47,7 +39,7 @@ class MaskDiceLoss(nn.Module):
     def _one_hot_encoder(self, input_tensor):
         tensor_list = []
         for i in range(self.n_classes):
-            temp_prob = input_tensor == i  # * torch.ones_like(input_tensor)
+            temp_prob = input_tensor == i
             tensor_list.append(temp_prob.unsqueeze(1)) # b h w -> b 1 h w
         output_tensor = torch.cat(tensor_list, dim=1)
         return output_tensor.float()

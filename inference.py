@@ -196,7 +196,7 @@ def main():
                 filename = data['frame'][0]
                 shape = data['shape']
 
-                out_logits = net(
+                out_logits, _ = net(
                     img, depth, is_training=False, epoch=5, reset_at_start=False
                 )
                 save_path = os.path.join(
