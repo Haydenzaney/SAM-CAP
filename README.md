@@ -41,11 +41,11 @@ streaming temporal propagation.
 Public download links will be added soon. After release, place the checkpoints
 under `checkpoints/` using the filenames below.
 
-| Dataset | Checkpoint | E-measure ↑ | S-measure ↑ | F-measure ↑ | MAE ↓ |
-|---|---|---:|---:|---:|---:|
-| DViSal | `samcap_dvisal_pruned.pt` | **0.947** | **0.891** | **0.885** | **0.028** |
-| RDVS | `samcap_rdvs_pruned.pt` | **0.953** | **0.912** | **0.884** | **0.023** |
-| ViDSOD-100 | `samcap_vidsod100_pruned.pt` | **0.954** | **0.930** | **0.904** | 0.016 |
+| Dataset | Checkpoint | Prediction ZIP | E-measure ↑ | S-measure ↑ | F-measure ↑ | MAE ↓ |
+|---|---|---|---:|---:|---:|---:|
+| DViSal | `samcap_dvisal_pruned.pt` | `samcap_dvisal_pred.zip` | **0.947** | **0.891** | **0.885** | **0.028** |
+| RDVS | `samcap_rdvs_pruned.pt` | `samcap_rdvs_pred.zip` | **0.953** | **0.912** | **0.884** | **0.023** |
+| ViDSOD-100 | `samcap_vidsod100_pruned.pt` | `samcap_vidsod100_pred.zip` | **0.954** | **0.930** | **0.904** | 0.016 |
 
 See [checkpoints/README.md](checkpoints/README.md) for loading instructions and
 checkpoint checksums. Checkpoints and prediction archives will be distributed
