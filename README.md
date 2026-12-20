@@ -13,7 +13,7 @@
 - **[Dec. 2026]** SAM-CAP was accepted by the AAAI 2027 Main Technical Track.
 - **[Dec. 2026]** Training, streaming inference, and evaluation code was released.
 - Camera-ready paper links will be added soon.
-- Checkpoints and prediction archives are available on [Quark Cloud](https://pan.quark.cn/s/6bf13fbe3be4) (extraction code: `uDQb`).
+- Checkpoints and prediction archives are available on [Quark Cloud](https://pan.quark.cn/s/6bf13fbe3be4) (extraction code: `uDQb`) and [Google Drive](https://drive.google.com/drive/folders/1gRBAF1MFH3VegnREtv-fmZY9sipwjOsY?usp=sharing).
 
 ## 🧠 Overview
 
@@ -39,7 +39,7 @@ streaming temporal propagation.
 
 ## 📦 Model Zoo and Results
 
-Checkpoints and prediction archives are available on [Quark Cloud](https://pan.quark.cn/s/6bf13fbe3be4) (extraction code: `uDQb`). After downloading, place the checkpoints
+Checkpoints and prediction archives are available on [Quark Cloud](https://pan.quark.cn/s/6bf13fbe3be4) (extraction code: `uDQb`) and [Google Drive](https://drive.google.com/drive/folders/1gRBAF1MFH3VegnREtv-fmZY9sipwjOsY?usp=sharing). After downloading, place the checkpoints
 under `checkpoints/` using the filenames below.
 
 | Dataset | Checkpoint | Prediction ZIP | E-measure ↑ | S-measure ↑ | F-measure ↑ | MAE ↓ |
