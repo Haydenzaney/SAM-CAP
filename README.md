@@ -48,7 +48,9 @@ under `checkpoints/` using the filenames below.
 | ViDSOD-100 | `samcap_vidsod100_pruned.pt` | **0.954** | **0.930** | **0.904** | 0.016 |
 
 See [checkpoints/README.md](checkpoints/README.md) for loading instructions and
-checkpoint checksums.
+checkpoint checksums. Checkpoints and prediction archives will be distributed
+through GitHub Releases. Prediction PNGs will be packaged per dataset rather
+than committed individually to the source repository.
 
 ## ⚡ Getting Started
 
@@ -79,98 +81,17 @@ release root, where both `train.py` and the launcher find it by default. You can
 override this location with `SAM2_CKPT` when using the launcher. The corresponding
 included configuration is `models/sam2/configs/sam2.1/sam2.1_hiera_l.yaml`.
 
-## Training dataset layouts
+## Datasets
 
-Download the benchmarks from their official sources:
+SAM-CAP uses RGB-D video benchmarks with aligned RGB images, depth maps, and
+ground-truth masks. Training and evaluation are supported on:
 
 - [RDVS](https://github.com/kerenfu/RDVS)
 - [ViDSOD-100](https://github.com/jhl-Det/RGBD_Video_SOD)
 - [DViSal](https://github.com/DVSOD/DVSOD-DViSal)
 
-Set `DATA_PREFIX` to the directory containing the dataset directories below.
-Each video must have aligned frames with the same basename. RGB frames may be
-JPG or PNG; depth maps and ground-truth masks must be PNG. Images are resized to
-512 x 512 during training, RGB is ImageNet-normalized, and depth/masks are loaded
-as single-channel tensors.
-
-### RDVS
-
-```text
-${DATA_PREFIX}/RDVS/train/
-├── <video_name>/
-│   ├── rgb/<frame>.jpg              # .png also accepted
-│   ├── Depth/<frame>.png
-│   └── ground-truth/<frame>.png
-└── ...
-```
-
-### VidSOD
-
-```text
-${DATA_PREFIX}/vidsod_100/train/
-├── <video_name>/
-│   ├── rgb/<frame>.jpg              # .png also accepted
-│   ├── depth/<frame>.png
-│   └── gt/<frame>.png
-└── ...
-```
-
-### DViSal
-
-The split file is at the dataset root, while videos are under `data`. `train.txt`
-contains one video directory name per line.
-
-```text
-${DATA_PREFIX}/DViSal_dataset/
-├── train.txt
-└── data/
-    ├── <video_name>/
-    │   ├── RGB/<frame>.jpg          # .png also accepted
-    │   ├── Depth/<frame>.png
-    │   └── GT/<frame>.png
-    └── ...
-```
-
-Select the task with `--task RDVS`, `--task VidSOD`, or `--task DViSal` when using
-`train.py` directly. Videos missing any required directory or aligned frame are
-reported and skipped.
-
-## Test dataset layouts
-
-Inference uses the same RGB/depth/GT subdirectory names and frame alignment. The
-test roots and split files are:
-
-### RDVS
-
-```text
-${DATA_PREFIX}/RDVS/test/
-└── <video_name>/
-    ├── rgb/<frame>.jpg              # .png also accepted
-    ├── Depth/<frame>.png
-    └── ground-truth/<frame>.png
-```
-
-### VidSOD
-
-```text
-${DATA_PREFIX}/vidsod_100/test/
-└── <video_name>/
-    ├── rgb/<frame>.jpg              # .png also accepted
-    ├── depth/<frame>.png
-    └── gt/<frame>.png
-```
-
-### DViSal
-
-```text
-${DATA_PREFIX}/DViSal_dataset/
-├── test_all.txt                     # one video directory name per line
-└── data/
-    └── <video_name>/
-        ├── RGB/<frame>.jpg          # .png also accepted
-        ├── Depth/<frame>.png
-        └── GT/<frame>.png
-```
+Set `DATA_PREFIX` to the parent directory of the dataset you use, and select the
+corresponding task with `--task RDVS`, `--task VidSOD`, or `--task DViSal`.
 
 ## Training
 
@@ -187,36 +108,6 @@ LOGPATH=exps/RDVS/full \
 PYTHON=python \
 bash scripts/train_rdvs.sh
 ```
-
-With the default checkpoint location, only the data path is required:
-
-```bash
-DATA_PREFIX=/path/to/datasets bash scripts/train_rdvs.sh
-```
-
-Additional arguments are appended to `train.py`, so standard argparse options
-can be overridden. For example, this runs a different encoder ablation:
-
-```bash
-DATA_PREFIX=/path/to/datasets bash scripts/train_rdvs.sh \
-    --encoder_mode gpm_only --logpath exps/RDVS/gpm_only
-```
-
-Direct invocation supports all three datasets:
-
-```bash
-python train.py \
-    --data_prefix /path/to/datasets --task RDVS \
-    --sam2_ckpt ./sam2.1_hiera_large.pt \
-    --frame_length 16 --epoch 120 --batch_size 1 \
-    --num_patterns 64 --num_video_queries 8 --lora_rank 8 \
-    --dilation_rates 1 2 3 --encoder_mode full --prompt_mode pattern \
-    --enable_memory --logpath exps/RDVS/full
-```
-
-Available internal ablations are `full`, `no_loragpm`, `gpm_only`, and
-`lora_only` for `--encoder_mode`, and `pattern`, `learned_refine`,
-`learned_queries`, and `sparse` for `--prompt_mode`.
 
 ## Streaming inference
 
@@ -237,13 +128,8 @@ python inference.py \
     --enable_memory --mem_stride 1
 ```
 
-Use `--max_videos N` for a small run. Depth robustness options are `clean`,
-`zero`, `shuffle`, `noise`, `downsample`, and `quantize`; their parameters are
-available through `python inference.py --help`.
-
 Each prediction is resized to the original image dimensions and saved as a
-single-channel PNG under `OUTPUT_ROOT/<video_name>/`. Pixel values are the
-sigmoid probabilities multiplied by 255 and converted directly to uint8.
+single-channel PNG under `OUTPUT_ROOT/<video_name>/`.
 
 ## Metric evaluation
 
