@@ -12,7 +12,8 @@
 
 - **[Dec. 2026]** SAM-CAP was accepted by the AAAI 2027 Main Technical Track.
 - **[Dec. 2026]** Training, streaming inference, and evaluation code was released.
-- Camera-ready paper links and public checkpoint downloads will be added soon.
+- Camera-ready paper links will be added soon.
+- Checkpoints and prediction archives are available on [Quark Cloud](https://pan.quark.cn/s/6bf13fbe3be4) (extraction code: `uDQb`).
 
 ## 🧠 Overview
 
@@ -38,19 +39,18 @@ streaming temporal propagation.
 
 ## 📦 Model Zoo and Results
 
-Public download links will be added soon. After release, place the checkpoints
+Checkpoints and prediction archives are available on [Quark Cloud](https://pan.quark.cn/s/6bf13fbe3be4) (extraction code: `uDQb`). After downloading, place the checkpoints
 under `checkpoints/` using the filenames below.
 
 | Dataset | Checkpoint | Prediction ZIP | E-measure ↑ | S-measure ↑ | F-measure ↑ | MAE ↓ |
 |---|---|---|---:|---:|---:|---:|
-| DViSal | `samcap_dvisal_pruned.pt` | `samcap_dvisal_pred.zip` | **0.947** | **0.891** | **0.885** | **0.028** |
-| RDVS | `samcap_rdvs_pruned.pt` | `samcap_rdvs_pred.zip` | **0.953** | **0.912** | **0.884** | **0.023** |
-| ViDSOD-100 | `samcap_vidsod100_pruned.pt` | `samcap_vidsod100_pred.zip` | **0.954** | **0.930** | **0.904** | 0.016 |
+| DViSal | [`samcap_dvisal_pruned.pt`](https://pan.quark.cn/s/6bf13fbe3be4) | [`samcap_dvisal_pred.zip`](https://pan.quark.cn/s/6bf13fbe3be4) | **0.947** | **0.891** | **0.885** | **0.028** |
+| RDVS | [`samcap_rdvs_pruned.pt`](https://pan.quark.cn/s/6bf13fbe3be4) | [`samcap_rdvs_pred.zip`](https://pan.quark.cn/s/6bf13fbe3be4) | **0.953** | **0.912** | **0.884** | **0.023** |
+| ViDSOD-100 | [`samcap_vidsod100_pruned.pt`](https://pan.quark.cn/s/6bf13fbe3be4) | [`samcap_vidsod100_pred.zip`](https://pan.quark.cn/s/6bf13fbe3be4) | **0.954** | **0.930** | **0.904** | 0.016 |
 
 See [checkpoints/README.md](checkpoints/README.md) for loading instructions and
-checkpoint checksums. Checkpoints and prediction archives will be distributed
-through GitHub Releases. Prediction PNGs will be packaged per dataset rather
-than committed individually to the source repository.
+checkpoint checksums. Prediction PNGs are packaged per dataset rather than
+committed individually to the source repository.
 
 ## ⚡ Getting Started
 
