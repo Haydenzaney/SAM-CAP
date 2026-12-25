@@ -194,7 +194,7 @@ If you find this work useful, please consider citing:
 ```bibtex
 @inproceedings{Zhou2027samcap,
   title={SAM-CAP: Segment Anything Model with Cross-Modal Adapter and Pattern Query Prompter for RGB-D Video Salient Object Detection},
-  author={Zhou, Xiaofei and Hu, Zhongyang and Bao, Liuxin and Yao, Jiyang and Huang, Qiang and Liu, Zhi},
+  author={Xiaofei Zhou and Zhongyang Hu and Liuxin Bao and Jiyang Yao and Qiang Huang and Zhi Liu},
   booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
   year={2027}
 }
