@@ -2,7 +2,9 @@
 
 > **SAM-CAP: Segment Anything Model with Cross-Modal Adapter and Pattern Query Prompter for RGB-D Video Salient Object Detection**
 >
-> by *Xiaofei Zhou, Zhongyang Hu, Liuxin Bao, Jiyang Yao, Qiang Huang, Zhi Liu*
+> by *Xiaofei Zhou, Zhongyang Hu, Liuxin Bao<sup>†</sup>, Jiyang Yao, Qiang Huang, Zhi Liu*
+>
+> <sup>†</sup> Corresponding author: Liuxin Bao (lxbao@hdu.edu.cn)
 >
 > Accepted at **AAAI 2027 Main Technical Track**
 
